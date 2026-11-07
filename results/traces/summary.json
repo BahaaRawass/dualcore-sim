@@ -1,0 +1,100 @@
+[
+  {
+    "scenario": "alu_add",
+    "cycles": 5,
+    "records": 5,
+    "status": "PASS",
+    "summary": "ADD(170, 5) = 175"
+  },
+  {
+    "scenario": "alu_sub",
+    "cycles": 5,
+    "records": 5,
+    "status": "PASS",
+    "summary": "SUB(170, 5) = 165"
+  },
+  {
+    "scenario": "alu_and",
+    "cycles": 5,
+    "records": 5,
+    "status": "PASS",
+    "summary": "AND(170, 5) = 0"
+  },
+  {
+    "scenario": "alu_or",
+    "cycles": 5,
+    "records": 5,
+    "status": "PASS",
+    "summary": "OR(170, 5) = 175"
+  },
+  {
+    "scenario": "alu_xor",
+    "cycles": 5,
+    "records": 5,
+    "status": "PASS",
+    "summary": "XOR(170, 5) = 175"
+  },
+  {
+    "scenario": "alu_nor",
+    "cycles": 5,
+    "records": 5,
+    "status": "PASS",
+    "summary": "NOR(170, 5) = 80"
+  },
+  {
+    "scenario": "alu_sll",
+    "cycles": 5,
+    "records": 5,
+    "status": "PASS",
+    "summary": "SLL(170, 5) = 64"
+  },
+  {
+    "scenario": "alu_srl",
+    "cycles": 5,
+    "records": 5,
+    "status": "PASS",
+    "summary": "SRL(170, 5) = 5"
+  },
+  {
+    "scenario": "single",
+    "cycles": 5,
+    "records": 5,
+    "status": "PASS",
+    "summary": "Core 0 R3=12; M[32]=12"
+  },
+  {
+    "scenario": "independent",
+    "cycles": 5,
+    "records": 10,
+    "status": "PASS",
+    "summary": "Core 0 R3=12, PC=3; Core 1 R3=17, PC=5; registers are separate"
+  },
+  {
+    "scenario": "shared",
+    "cycles": 8,
+    "records": 16,
+    "status": "PASS",
+    "summary": "Base-only handoff: M[32]=12 -> Core 1 computes M[33]=17"
+  },
+  {
+    "scenario": "bonus_loop",
+    "cycles": 10,
+    "records": 10,
+    "status": "PASS",
+    "summary": "LI/ADDI/BEQZ/JMP countdown: R0=3 -> 2 -> 1 -> 0"
+  },
+  {
+    "scenario": "bonus_sync",
+    "cycles": 12,
+    "records": 24,
+    "status": "PASS",
+    "summary": "Ready-flag handoff: M[32]=12, M[240]=1, M[33]=13"
+  },
+  {
+    "scenario": "conflict",
+    "cycles": 3,
+    "records": 6,
+    "status": "PASS",
+    "summary": "Write conflict: Core 0 wins M[42]=11; Core 1 write of 22 is dropped"
+  }
+]

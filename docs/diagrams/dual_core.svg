@@ -13,16 +13,16 @@
 			<text x="25" y="485" style="font-family: Helvetica; font-size: 22px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,970) scale(1,-1)">DUAL-CORE SYSTEM</text>
 			<text x="25" y="460" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,920) scale(1,-1)">Private execution state; shared memory with deterministic end-of-cycle writes</text>
 			<rect x="70" y="270" width="370" height="145" rx="7" ry="0" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
-			<text x="82" y="338.5" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,677) scale(1,-1)">CORE 0</text>
-			<text x="86" y="385" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,770) scale(1,-1)">Private PC + instruction memory</text>
-			<text x="86" y="360" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,720) scale(1,-1)">Private decoder + control unit</text>
-			<text x="86" y="335" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,670) scale(1,-1)">Private register file R0-R7 + ALU</text>
+			<text x="86" y="393" style="font-family: Helvetica; font-size: 15px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,786) scale(1,-1)">CORE 0</text>
+			<text x="86" y="367" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,734) scale(1,-1)">Private PC + instruction memory</text>
+			<text x="86" y="344" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,688) scale(1,-1)">Private decoder + control unit</text>
+			<text x="86" y="321" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,642) scale(1,-1)">Private register file R0-R7 + ALU</text>
 			<text x="86" y="290" style="font-family: Helvetica; font-size: 11px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,580) scale(1,-1)">Own program; own HALT state</text>
 			<rect x="560" y="270" width="370" height="145" rx="7" ry="0" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
-			<text x="572" y="338.5" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,677) scale(1,-1)">CORE 1</text>
-			<text x="576" y="385" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,770) scale(1,-1)">Private PC + instruction memory</text>
-			<text x="576" y="360" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,720) scale(1,-1)">Private decoder + control unit</text>
-			<text x="576" y="335" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,670) scale(1,-1)">Private register file R0-R7 + ALU</text>
+			<text x="576" y="393" style="font-family: Helvetica; font-size: 15px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,786) scale(1,-1)">CORE 1</text>
+			<text x="576" y="367" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,734) scale(1,-1)">Private PC + instruction memory</text>
+			<text x="576" y="344" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,688) scale(1,-1)">Private decoder + control unit</text>
+			<text x="576" y="321" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,642) scale(1,-1)">Private register file R0-R7 + ALU</text>
 			<text x="576" y="290" style="font-family: Helvetica; font-size: 11px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,580) scale(1,-1)">Own program; own HALT state</text>
 			<rect x="285" y="145" width="430" height="70" rx="7" ry="0" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
 			<text x="297" y="183.0" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,366) scale(1,-1)">Memory arbitration</text>

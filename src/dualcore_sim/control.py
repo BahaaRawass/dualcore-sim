@@ -34,8 +34,8 @@ CONTROL_TABLE.update({
 
 class ControlUnit:
     def decode(self, opcode: Opcode | int) -> ControlSignals:
-        if isinstance(opcode, bool):
-            raise ValueError("invalid opcode: boolean")
+        if type(opcode) not in (int, Opcode):
+            raise ValueError(f"invalid opcode: {opcode!r}")
         try:
             return CONTROL_TABLE[Opcode(opcode)]
         except (ValueError, KeyError, TypeError) as error:

@@ -1,0 +1,339 @@
+{
+  "metadata": {
+    "name": "alu_sll",
+    "initial_registers": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "initial_memory": [
+      {
+        "0": 170,
+        "1": 5
+      }
+    ],
+    "program_words": [
+      [
+        "8200",
+        "8401",
+        "6650",
+        "9620",
+        "F000"
+      ]
+    ],
+    "memory_mode": "private",
+    "expected_cycles": 5,
+    "result": {
+      "scenario": "alu_sll",
+      "cycles": 5,
+      "records": 5,
+      "status": "PASS",
+      "summary": "SLL(170, 5) = 64"
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 0,
+      "pc_after": 1,
+      "instruction": "LOAD R1, 0",
+      "word": "8200",
+      "decoded": {
+        "word": 33280,
+        "opcode": "LOAD",
+        "form": "I",
+        "rd": 1,
+        "rs": null,
+        "rt": null,
+        "immediate": 0
+      },
+      "control": {
+        "reg_write": true,
+        "mem_read": true,
+        "mem_write": false,
+        "alu_op": "-",
+        "alu_src": "-",
+        "writeback": "MEM",
+        "pc_select": "NEXT",
+        "halt": false
+      },
+      "registers_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        0,
+        170,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": [
+        1,
+        170
+      ],
+      "memory_read": [
+        0,
+        170
+      ],
+      "memory_write": null,
+      "alu": null,
+      "branch_taken": false,
+      "halted": false
+    },
+    {
+      "cycle": 2,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 1,
+      "pc_after": 2,
+      "instruction": "LOAD R2, 1",
+      "word": "8401",
+      "decoded": {
+        "word": 33793,
+        "opcode": "LOAD",
+        "form": "I",
+        "rd": 2,
+        "rs": null,
+        "rt": null,
+        "immediate": 1
+      },
+      "control": {
+        "reg_write": true,
+        "mem_read": true,
+        "mem_write": false,
+        "alu_op": "-",
+        "alu_src": "-",
+        "writeback": "MEM",
+        "pc_select": "NEXT",
+        "halt": false
+      },
+      "registers_before": [
+        0,
+        170,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        0,
+        170,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": [
+        2,
+        5
+      ],
+      "memory_read": [
+        1,
+        5
+      ],
+      "memory_write": null,
+      "alu": null,
+      "branch_taken": false,
+      "halted": false
+    },
+    {
+      "cycle": 3,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 2,
+      "pc_after": 3,
+      "instruction": "SLL R3, R1, R2",
+      "word": "6650",
+      "decoded": {
+        "word": 26192,
+        "opcode": "SLL",
+        "form": "R",
+        "rd": 3,
+        "rs": 1,
+        "rt": 2,
+        "immediate": null
+      },
+      "control": {
+        "reg_write": true,
+        "mem_read": false,
+        "mem_write": false,
+        "alu_op": "SLL",
+        "alu_src": "REG",
+        "writeback": "ALU",
+        "pc_select": "NEXT",
+        "halt": false
+      },
+      "registers_before": [
+        0,
+        170,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        0,
+        170,
+        5,
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": [
+        3,
+        64
+      ],
+      "memory_read": null,
+      "memory_write": null,
+      "alu": {
+        "a": 170,
+        "b": 5,
+        "control": "SLL",
+        "result": 64,
+        "zero": false
+      },
+      "branch_taken": false,
+      "halted": false
+    },
+    {
+      "cycle": 4,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 3,
+      "pc_after": 4,
+      "instruction": "STORE R3, 32",
+      "word": "9620",
+      "decoded": {
+        "word": 38432,
+        "opcode": "STORE",
+        "form": "I",
+        "rd": null,
+        "rs": 3,
+        "rt": null,
+        "immediate": 32
+      },
+      "control": {
+        "reg_write": false,
+        "mem_read": false,
+        "mem_write": true,
+        "alu_op": "-",
+        "alu_src": "-",
+        "writeback": "-",
+        "pc_select": "NEXT",
+        "halt": false
+      },
+      "registers_before": [
+        0,
+        170,
+        5,
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        0,
+        170,
+        5,
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": null,
+      "memory_read": null,
+      "memory_write": {
+        "address": 32,
+        "value": 64,
+        "committed": true,
+        "reason": "accepted"
+      },
+      "alu": null,
+      "branch_taken": false,
+      "halted": false
+    },
+    {
+      "cycle": 5,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 4,
+      "pc_after": 4,
+      "instruction": "HALT",
+      "word": "F000",
+      "decoded": {
+        "word": 61440,
+        "opcode": "HALT",
+        "form": "H",
+        "rd": null,
+        "rs": null,
+        "rt": null,
+        "immediate": null
+      },
+      "control": {
+        "reg_write": false,
+        "mem_read": false,
+        "mem_write": false,
+        "alu_op": "-",
+        "alu_src": "-",
+        "writeback": "-",
+        "pc_select": "HOLD",
+        "halt": true
+      },
+      "registers_before": [
+        0,
+        170,
+        5,
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        0,
+        170,
+        5,
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": null,
+      "memory_read": null,
+      "memory_write": null,
+      "alu": null,
+      "branch_taken": false,
+      "halted": true
+    }
+  ]
+}

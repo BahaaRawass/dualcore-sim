@@ -1,0 +1,610 @@
+{
+  "metadata": {
+    "name": "bonus_loop",
+    "initial_registers": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "initial_memory": [
+      {}
+    ],
+    "program_words": [
+      [
+        "A003",
+        "B0FF",
+        "D004",
+        "C001",
+        "F000"
+      ]
+    ],
+    "memory_mode": "private",
+    "expected_cycles": 10,
+    "result": {
+      "scenario": "bonus_loop",
+      "cycles": 10,
+      "records": 10,
+      "status": "PASS",
+      "summary": "LI/ADDI/BEQZ/JMP countdown: R0=3 -> 2 -> 1 -> 0"
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 0,
+      "pc_after": 1,
+      "instruction": "LI R0, 3",
+      "word": "A003",
+      "decoded": {
+        "word": 40963,
+        "opcode": "LI",
+        "form": "I",
+        "rd": 0,
+        "rs": null,
+        "rt": null,
+        "immediate": 3
+      },
+      "control": {
+        "reg_write": true,
+        "mem_read": false,
+        "mem_write": false,
+        "alu_op": "-",
+        "alu_src": "-",
+        "writeback": "IMM",
+        "pc_select": "NEXT",
+        "halt": false
+      },
+      "registers_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": [
+        0,
+        3
+      ],
+      "memory_read": null,
+      "memory_write": null,
+      "alu": null,
+      "branch_taken": false,
+      "halted": false
+    },
+    {
+      "cycle": 2,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 1,
+      "pc_after": 2,
+      "instruction": "ADDI R0, 255",
+      "word": "B0FF",
+      "decoded": {
+        "word": 45311,
+        "opcode": "ADDI",
+        "form": "I",
+        "rd": 0,
+        "rs": 0,
+        "rt": null,
+        "immediate": 255
+      },
+      "control": {
+        "reg_write": true,
+        "mem_read": false,
+        "mem_write": false,
+        "alu_op": "ADD",
+        "alu_src": "IMM",
+        "writeback": "ALU",
+        "pc_select": "NEXT",
+        "halt": false
+      },
+      "registers_before": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": [
+        0,
+        2
+      ],
+      "memory_read": null,
+      "memory_write": null,
+      "alu": {
+        "a": 3,
+        "b": 255,
+        "control": "ADD",
+        "result": 2,
+        "zero": false
+      },
+      "branch_taken": false,
+      "halted": false
+    },
+    {
+      "cycle": 3,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 2,
+      "pc_after": 3,
+      "instruction": "BEQZ R0, 4",
+      "word": "D004",
+      "decoded": {
+        "word": 53252,
+        "opcode": "BEQZ",
+        "form": "I",
+        "rd": null,
+        "rs": 0,
+        "rt": null,
+        "immediate": 4
+      },
+      "control": {
+        "reg_write": false,
+        "mem_read": false,
+        "mem_write": false,
+        "alu_op": "-",
+        "alu_src": "-",
+        "writeback": "-",
+        "pc_select": "ZERO",
+        "halt": false
+      },
+      "registers_before": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": null,
+      "memory_read": null,
+      "memory_write": null,
+      "alu": null,
+      "branch_taken": false,
+      "halted": false
+    },
+    {
+      "cycle": 4,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 3,
+      "pc_after": 1,
+      "instruction": "JMP 1",
+      "word": "C001",
+      "decoded": {
+        "word": 49153,
+        "opcode": "JMP",
+        "form": "J",
+        "rd": null,
+        "rs": null,
+        "rt": null,
+        "immediate": 1
+      },
+      "control": {
+        "reg_write": false,
+        "mem_read": false,
+        "mem_write": false,
+        "alu_op": "-",
+        "alu_src": "-",
+        "writeback": "-",
+        "pc_select": "JUMP",
+        "halt": false
+      },
+      "registers_before": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": null,
+      "memory_read": null,
+      "memory_write": null,
+      "alu": null,
+      "branch_taken": true,
+      "halted": false
+    },
+    {
+      "cycle": 5,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 1,
+      "pc_after": 2,
+      "instruction": "ADDI R0, 255",
+      "word": "B0FF",
+      "decoded": {
+        "word": 45311,
+        "opcode": "ADDI",
+        "form": "I",
+        "rd": 0,
+        "rs": 0,
+        "rt": null,
+        "immediate": 255
+      },
+      "control": {
+        "reg_write": true,
+        "mem_read": false,
+        "mem_write": false,
+        "alu_op": "ADD",
+        "alu_src": "IMM",
+        "writeback": "ALU",
+        "pc_select": "NEXT",
+        "halt": false
+      },
+      "registers_before": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": [
+        0,
+        1
+      ],
+      "memory_read": null,
+      "memory_write": null,
+      "alu": {
+        "a": 2,
+        "b": 255,
+        "control": "ADD",
+        "result": 1,
+        "zero": false
+      },
+      "branch_taken": false,
+      "halted": false
+    },
+    {
+      "cycle": 6,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 2,
+      "pc_after": 3,
+      "instruction": "BEQZ R0, 4",
+      "word": "D004",
+      "decoded": {
+        "word": 53252,
+        "opcode": "BEQZ",
+        "form": "I",
+        "rd": null,
+        "rs": 0,
+        "rt": null,
+        "immediate": 4
+      },
+      "control": {
+        "reg_write": false,
+        "mem_read": false,
+        "mem_write": false,
+        "alu_op": "-",
+        "alu_src": "-",
+        "writeback": "-",
+        "pc_select": "ZERO",
+        "halt": false
+      },
+      "registers_before": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": null,
+      "memory_read": null,
+      "memory_write": null,
+      "alu": null,
+      "branch_taken": false,
+      "halted": false
+    },
+    {
+      "cycle": 7,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 3,
+      "pc_after": 1,
+      "instruction": "JMP 1",
+      "word": "C001",
+      "decoded": {
+        "word": 49153,
+        "opcode": "JMP",
+        "form": "J",
+        "rd": null,
+        "rs": null,
+        "rt": null,
+        "immediate": 1
+      },
+      "control": {
+        "reg_write": false,
+        "mem_read": false,
+        "mem_write": false,
+        "alu_op": "-",
+        "alu_src": "-",
+        "writeback": "-",
+        "pc_select": "JUMP",
+        "halt": false
+      },
+      "registers_before": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": null,
+      "memory_read": null,
+      "memory_write": null,
+      "alu": null,
+      "branch_taken": true,
+      "halted": false
+    },
+    {
+      "cycle": 8,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 1,
+      "pc_after": 2,
+      "instruction": "ADDI R0, 255",
+      "word": "B0FF",
+      "decoded": {
+        "word": 45311,
+        "opcode": "ADDI",
+        "form": "I",
+        "rd": 0,
+        "rs": 0,
+        "rt": null,
+        "immediate": 255
+      },
+      "control": {
+        "reg_write": true,
+        "mem_read": false,
+        "mem_write": false,
+        "alu_op": "ADD",
+        "alu_src": "IMM",
+        "writeback": "ALU",
+        "pc_select": "NEXT",
+        "halt": false
+      },
+      "registers_before": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": [
+        0,
+        0
+      ],
+      "memory_read": null,
+      "memory_write": null,
+      "alu": {
+        "a": 1,
+        "b": 255,
+        "control": "ADD",
+        "result": 0,
+        "zero": true
+      },
+      "branch_taken": false,
+      "halted": false
+    },
+    {
+      "cycle": 9,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 2,
+      "pc_after": 4,
+      "instruction": "BEQZ R0, 4",
+      "word": "D004",
+      "decoded": {
+        "word": 53252,
+        "opcode": "BEQZ",
+        "form": "I",
+        "rd": null,
+        "rs": 0,
+        "rt": null,
+        "immediate": 4
+      },
+      "control": {
+        "reg_write": false,
+        "mem_read": false,
+        "mem_write": false,
+        "alu_op": "-",
+        "alu_src": "-",
+        "writeback": "-",
+        "pc_select": "ZERO",
+        "halt": false
+      },
+      "registers_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": null,
+      "memory_read": null,
+      "memory_write": null,
+      "alu": null,
+      "branch_taken": true,
+      "halted": false
+    },
+    {
+      "cycle": 10,
+      "core": 0,
+      "status": "executed",
+      "pc_before": 4,
+      "pc_after": 4,
+      "instruction": "HALT",
+      "word": "F000",
+      "decoded": {
+        "word": 61440,
+        "opcode": "HALT",
+        "form": "H",
+        "rd": null,
+        "rs": null,
+        "rt": null,
+        "immediate": null
+      },
+      "control": {
+        "reg_write": false,
+        "mem_read": false,
+        "mem_write": false,
+        "alu_op": "-",
+        "alu_src": "-",
+        "writeback": "-",
+        "pc_select": "HOLD",
+        "halt": true
+      },
+      "registers_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "registers_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "register_write": null,
+      "memory_read": null,
+      "memory_write": null,
+      "alu": null,
+      "branch_taken": false,
+      "halted": true
+    }
+  ]
+}

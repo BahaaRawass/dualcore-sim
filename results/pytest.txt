@@ -1,0 +1,4 @@
+........................................................................ [ 53%]
+...............................................................          [100%]
+- generated xml file: C:\Users\user\Desktop\College\Fall 2026\CCEE324 - Computer Organization\Project\results\pytest.xml -
+135 passed in 3.05s

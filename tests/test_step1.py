@@ -94,7 +94,7 @@ def test_invalid_encoding(word):
         Decoder().decode(word)
 
 
-@pytest.mark.parametrize("opcode", [-1, 14, 16, True, "ADD"])
+@pytest.mark.parametrize("opcode", [-1, 14, 16, True, "ADD", 1.0])
 def test_invalid_control_opcode(opcode):
     with pytest.raises(ValueError):
         ControlUnit().decode(opcode)

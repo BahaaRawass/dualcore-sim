@@ -1,0 +1,64 @@
+{
+  "pages": 14,
+  "page_info": [
+    {
+      "page": 1,
+      "characters": 2471
+    },
+    {
+      "page": 2,
+      "characters": 1828
+    },
+    {
+      "page": 3,
+      "characters": 1353
+    },
+    {
+      "page": 4,
+      "characters": 1684
+    },
+    {
+      "page": 5,
+      "characters": 1733
+    },
+    {
+      "page": 6,
+      "characters": 2553
+    },
+    {
+      "page": 7,
+      "characters": 1673
+    },
+    {
+      "page": 8,
+      "characters": 2166
+    },
+    {
+      "page": 9,
+      "characters": 2406
+    },
+    {
+      "page": 10,
+      "characters": 2252
+    },
+    {
+      "page": 11,
+      "characters": 1800
+    },
+    {
+      "page": 12,
+      "characters": 1365
+    },
+    {
+      "page": 13,
+      "characters": 3022
+    },
+    {
+      "page": 14,
+      "characters": 2313
+    }
+  ],
+  "bounds_errors": [],
+  "rendered_pages": "tmp/pdfs/report/",
+  "note": "Visual review must inspect the rendered pages; bounds alone do not prove layout quality."
+}

@@ -1,0 +1,3 @@
+LI R1, 11
+STORE R1, 42
+HALT

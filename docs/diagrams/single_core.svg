@@ -44,7 +44,7 @@
 			<rect x="700" y="100" width="180" height="65" rx="7" ry="0" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
 			<text x="712" y="135.5" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,271) scale(1,-1)">Data memory port</text>
 			<text x="712" y="118.5" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,237) scale(1,-1)">LOAD / STORE</text>
-			<rect x="25" y="100" width="150" height="65" rx="7" ry="0" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<rect x="25" y="100" width="175" height="65" rx="7" ry="0" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
 			<text x="37" y="135.5" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,271) scale(1,-1)">Next-PC select</text>
 			<text x="37" y="118.5" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,237) scale(1,-1)">NEXT/JUMP/ZERO/HOLD</text>
 			<path d="M 445,405 L 445,355 Z" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5;"/>
@@ -80,18 +80,26 @@
 			<path d="M 430,275 L 430,130 Z" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5;"/>
 			<path d="M 430,130 L 700,130 Z" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5;"/>
 			<polygon points="700 130, 692.6315 133.1153, 692.6315 126.8847" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,35%,52%); fill-rule: evenodd;"/>
-			<text x="460" y="140" style="font-family: Helvetica; font-size: 10px;fill: rgb(13%,35%,52%); stroke:none;" transform="translate(0,280) scale(1,-1)">STORE source / immediate address</text>
-			<path d="M 385,421 L 365,421 Z" style="stroke: rgb(6%,49%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
-			<path d="M 365,421 L 365,185 Z" style="stroke: rgb(6%,49%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
-			<path d="M 365,185 L 100,185 Z" style="stroke: rgb(6%,49%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="460" y="140" style="font-family: Helvetica; font-size: 10px;fill: rgb(13%,35%,52%); stroke:none;" transform="translate(0,280) scale(1,-1)">STORE source (8b)</text>
+			<path d="M 465,405 L 465,380 Z" style="stroke: rgb(6%,49%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 465,380 L 155,380 Z" style="stroke: rgb(6%,49%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 155,380 L 155,185 Z" style="stroke: rgb(6%,49%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 155,185 L 100,185 Z" style="stroke: rgb(6%,49%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
 			<path d="M 100,185 L 100,165 Z" style="stroke: rgb(6%,49%,47%); stroke-linecap: butt; stroke-width: 1.5;"/>
 			<polygon points="100 165, 103.1153 172.3685, 96.88465 172.3685" style="stroke: rgb(6%,49%,47%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,49%,47%); fill-rule: evenodd;"/>
-			<text x="110" y="195" style="font-family: Helvetica; font-size: 10px;fill: rgb(6%,49%,47%); stroke:none;" transform="translate(0,390) scale(1,-1)">target / branch condition / control</text>
+			<text x="170" y="387" style="font-family: Helvetica; font-size: 10px;fill: rgb(6%,49%,47%); stroke:none;" transform="translate(0,774) scale(1,-1)">PC select bus*</text>
+			<path d="M 520,405 L 520,390 Z" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 520,390 L 960,390 Z" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 960,390 L 960,130 Z" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 960,130 L 880,130 Z" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<polygon points="880 130, 887.3685 126.8847, 887.3685 133.1153" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,35%,52%); fill-rule: evenodd;"/>
+			<text x="765" y="370" style="font-family: Helvetica; font-size: 10px;fill: rgb(13%,35%,52%); stroke:none;" transform="translate(0,740) scale(1,-1)">imm address (8b)</text>
 			<path d="M 80,165 L 80,405 Z" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1.5;"/>
 			<polygon points="80 405, 76.88465 397.6315, 83.11535 397.6315" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,35%,52%); fill-rule: evenodd;"/>
 			<text x="27" y="280" style="font-family: Helvetica; font-size: 10px;fill: rgb(13%,35%,52%); stroke:none;" transform="translate(0,560) scale(1,-1)">next PC</text>
 			<text x="25" y="50" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,100) scale(1,-1)">Clock: evaluate from old state, then commit PC/registers/memory. HALT holds the PC.</text>
-			<text x="25" y="28" style="font-family: Helvetica; font-size: 11px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,56) scale(1,-1)">For ADDI, the ALU B input selects the immediate; BEQZ tests its source register directly.</text>
+			<text x="25" y="28" style="font-family: Helvetica; font-size: 11px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,56) scale(1,-1)">*PC select bus summarizes decoded target, control, and the register-zero condition. Crossings are not joins.</text>
+			<text x="25" y="10" style="font-family: Helvetica; font-size: 11px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,20) scale(1,-1)">For LI and ADDI, decoded immediate data feeds writeback and the ALU B selector (connections summarized).</text>
 		</g>
 	</g>
 </svg>

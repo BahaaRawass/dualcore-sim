@@ -14,3 +14,4 @@ wheels/
 .uv-cache/
 tmp/
 brief-page-*.png
+output/*.zip
