@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1000" height="390" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1000 390" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1000" height="390"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-390)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="25" y="350" style="font-family: Helvetica; font-size: 22px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,700) scale(1,-1)">16-BIT INSTRUCTION FORMATS</text>
+			<text x="25" y="275" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,550) scale(1,-1)">R / base ALU</text>
+			<rect x="205" y="260" width="184" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="212" y="275" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,550) scale(1,-1)">opcode</text>
+			<text x="212" y="304" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,608) scale(1,-1)">15:12</text>
+			<rect x="389" y="260" width="138" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="396" y="275" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,550) scale(1,-1)">Rd</text>
+			<text x="396" y="304" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,608) scale(1,-1)">11:9</text>
+			<rect x="527" y="260" width="138" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="534" y="275" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,550) scale(1,-1)">Rs</text>
+			<text x="534" y="304" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,608) scale(1,-1)">8:6</text>
+			<rect x="665" y="260" width="138" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="672" y="275" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,550) scale(1,-1)">Rt</text>
+			<text x="672" y="304" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,608) scale(1,-1)">5:3</text>
+			<rect x="803" y="260" width="138" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="810" y="275" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,550) scale(1,-1)">000</text>
+			<text x="810" y="304" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,608) scale(1,-1)">2:0</text>
+			<text x="25" y="205" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,410) scale(1,-1)">I / memory, bonus</text>
+			<rect x="205" y="190" width="184" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="212" y="205" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,410) scale(1,-1)">opcode</text>
+			<text x="212" y="234" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,468) scale(1,-1)">15:12</text>
+			<rect x="389" y="190" width="138" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="396" y="205" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,410) scale(1,-1)">reg</text>
+			<text x="396" y="234" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,468) scale(1,-1)">11:9</text>
+			<rect x="527" y="190" width="46" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="534" y="205" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,410) scale(1,-1)">0</text>
+			<text x="534" y="234" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,468) scale(1,-1)">8</text>
+			<rect x="573" y="190" width="368" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="580" y="205" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,410) scale(1,-1)">immediate / address / target</text>
+			<text x="580" y="234" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,468) scale(1,-1)">7:0</text>
+			<text x="25" y="135" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,270) scale(1,-1)">J / JMP</text>
+			<rect x="205" y="120" width="184" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="212" y="135" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,270) scale(1,-1)">1100</text>
+			<text x="212" y="164" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,328) scale(1,-1)">15:12</text>
+			<rect x="389" y="120" width="184" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="396" y="135" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,270) scale(1,-1)">0000</text>
+			<text x="396" y="164" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,328) scale(1,-1)">11:8</text>
+			<rect x="573" y="120" width="368" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="580" y="135" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,270) scale(1,-1)">absolute target</text>
+			<text x="580" y="164" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,328) scale(1,-1)">7:0</text>
+			<text x="25" y="65" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,130) scale(1,-1)">H / HALT</text>
+			<rect x="205" y="50" width="184" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="212" y="65" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,130) scale(1,-1)">1111</text>
+			<text x="212" y="94" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,188) scale(1,-1)">15:12</text>
+			<rect x="389" y="50" width="552" height="40" style="stroke: rgb(13%,35%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="396" y="65" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,130) scale(1,-1)">0000 0000 0000</text>
+			<text x="396" y="94" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,188) scale(1,-1)">11:0</text>
+			<text x="25" y="15" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,30) scale(1,-1)">STORE source uses reg [11:9]. All unused bits must be zero. Opcode 1110 is reserved.</text>
+		</g>
+	</g>
+</svg>

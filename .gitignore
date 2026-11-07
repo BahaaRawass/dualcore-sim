@@ -1,0 +1,16 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local caches and visual QA intermediates
+.pytest_cache/
+.uv-cache/
+tmp/
+brief-page-*.png
