@@ -1,0 +1,11 @@
+* text=auto
+*.pdf binary
+*.png binary
+*.zip binary
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.svg text eol=lf
+*.asm text eol=lf
+*.hex text eol=lf
