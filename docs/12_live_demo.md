@@ -25,15 +25,15 @@ ends the presentation cleanly. Without --step, every clock prints automatically.
 Register/memory data are hexadecimal; clock and PC values are decimal. Summary
 sentences use decimal values. For example, R3=0C means decimal 12.
 
-| Segment | What to say and point at | Expected result |
-| --- | --- | --- |
-| ALU fixtures | Eight control codes; inputs 170 and 5; NOR masked back to a byte | ADD 175, SUB 165, AND 0, OR/XOR 175, NOR 80, SLL 64, SRL 5 |
-| Single core | Follow fetch, decode, register reads, ALU, writeback and PC | R3=12, M[32]=12 in 5 clocks |
-| Independent cores | R1 is a different physical register in each core; PCs diverge | R3=12 versus 17; PCs 3 versus 5 |
-| Base shared handoff | Core 0 stores in clock 4; Core 1 reads in clock 5 | M[32]=12, M[33]=17 |
-| Bonus countdown | ADDI 255 subtracts one; BEQZ exits; JMP goes backward | R0 counts 3,2,1,0 |
-| Bonus synchronization | Result first, ready flag second; consumer loops until ready | ready=1, result=12, consumer=13 |
-| Conflict | Both stores request M[42]; show DROPPED beside Core 1 | Core 0's 11 remains |
+| Segment               | What to say and point at                                         | Expected result                                            |
+| --------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------- |
+| ALU fixtures          | Eight control codes; inputs 170 and 5; NOR masked back to a byte | ADD 175, SUB 165, AND 0, OR/XOR 175, NOR 80, SLL 64, SRL 5 |
+| Single core           | Follow fetch, decode, register reads, ALU, writeback and PC      | R3=12, M[32]=12 in 5 clocks                                |
+| Independent cores     | R1 is a different physical register in each core; PCs diverge    | R3=12 versus 17; PCs 3 versus 5                            |
+| Base shared handoff   | Core 0 stores in clock 4; Core 1 reads in clock 5                | M[32]=12, M[33]=17                                         |
+| Bonus countdown       | ADDI 255 subtracts one; BEQZ exits; JMP goes backward            | R0 counts 3,2,1,0                                          |
+| Bonus synchronization | Result first, ready flag second; consumer loops until ready      | ready=1, result=12, consumer=13                            |
+| Conflict              | Both stores request M[42]; show DROPPED beside Core 1            | Core 0's 11 remains                                        |
 
 For a shorter explanation, run one scenario at a time:
 

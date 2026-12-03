@@ -1,358 +1,1141 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DualCore Visual Dashboard</title>
-<style>
-:root{
-  --bg:#fff7fb;--panel:#ffffff;--panel2:#fff0f7;--line:#f0c6da;--text:#4a2140;--muted:#a26a8b;
-  --accent:#f45994;--accent2:#c14f8f;--warn:#f5aac1;--bad:#c94b6d;--good:#d94c88;
-}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{display:flex}
-main{width:100%;height:100%;padding:12px;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:8px}
-.header,.toolbar,.stats,.footer{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:9px 12px;box-shadow:0 8px 24px rgba(244,89,148,.08)}
-.header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand small,.muted{color:var(--muted)}
-h1{margin:2px 0 4px;font-size:28px;line-height:1.1;color:var(--accent2)}
-.dashboard{min-height:0;display:grid;grid-template-columns:1.12fr .76fr 1.12fr;gap:8px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;min-height:0;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(244,89,148,.06)}
-.center-col{display:grid;grid-template-rows:auto 1fr;gap:8px;min-height:0}
-.stack{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
-button,select{font:inherit}
-button,select{background:#fff7fb;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 11px}
-button{cursor:pointer}
-button.primary{background:var(--accent);color:#ffffff;border:none;font-weight:700}
-button:disabled{opacity:.45;cursor:default}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#scenario{min-width:240px;font-weight:600}
-.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center}
-.stat .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.stat .value{font-size:22px;font-weight:800;margin-top:3px}
-.core-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
-.core-title{font-size:22px;font-weight:800}
-.core0 .core-title{color:var(--accent2)} .core1 .core-title{color:var(--accent)}
-.badge{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#fde4ef;color:#9d3566}
-.badge.halted{background:#ffe1ea;color:#bf3f6f}
-.current{background:#fff6fa;border:1px solid var(--line);border-radius:12px;padding:9px;font:700 16px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:58px;display:flex;align-items:center}
-.subline{color:var(--muted);font-size:13px;margin:0 0 8px}
-.regs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
-.reg{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center}
-.reg small{display:block;color:var(--muted);font-size:11px}.reg strong{display:block;font:700 20px ui-monospace,SFMono-Regular,Consolas,monospace}
-.changed{border-color:var(--good)!important;background:#ffd9e8!important}
-.prog-title,.memory-title,.mini-title{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
-.program{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:6px;min-height:0;overflow:auto;flex:1}
-.line{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:5px 6px;border-radius:8px;font:13px ui-monospace,SFMono-Regular,Consolas,monospace}
-.line.executed{background:#ffd6e6}.line.next{outline:1px solid var(--accent2);outline-offset:-1px;background:#fffafb}.line .addr{color:var(--muted)}
-.event{margin-top:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px;min-height:52px;font-size:13px}
-.event.bad{border-color:#d27a98;color:#9f284d}
-.event.good{border-color:#efbdd2}
-.big-clock{padding:10px 12px;text-align:center;background:linear-gradient(180deg,#fff7fb,#fff0f7);border:1px solid var(--line);border-radius:16px}
-.big-clock .small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-.big-clock .num{font-size:28px;font-weight:900;margin:2px 0}
-.progress{height:5px;background:#f7d7e5;border-radius:999px;overflow:hidden;margin-top:6px}.progress i{display:block;height:100%;background:var(--accent)}
-.explain{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:10px}.explain h3{margin:0 0 5px;font-size:15px;color:var(--accent2)}.explain p{margin:0;color:var(--text);font-size:13px}
-.memory-panel{display:grid;grid-template-rows:auto 1fr auto;min-height:0}
-.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:auto;min-height:0}
-.cell{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center}
-.cell small{display:block;color:var(--muted);font-size:11px}.cell strong{display:block;font:800 18px ui-monospace,SFMono-Regular,Consolas,monospace}
-.legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:6px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}.dot.change{background:var(--good)}.dot.active{background:var(--accent2)}
-.summary-box{margin-top:6px;padding:7px 9px;border-radius:10px;background:#ffe8f1;border:1px solid #f2b8cf;color:#8f2c58;font-size:12px}
-.footer{font-size:11px;color:var(--muted);padding:7px 10px}
-#history{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow:auto;max-height:90px;margin:0;color:var(--text);font-size:12px}
-.hide{display:none}
-@media (max-width:1200px){
-  main{grid-template-rows:auto auto auto 1fr auto;overflow:auto;height:auto}
-  html,body{overflow:auto;height:auto}
-  .dashboard{grid-template-columns:1fr;grid-template-rows:auto auto auto;height:auto}
-  .stack{grid-template-rows:auto auto}
-}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DualCore Visual Dashboard</title>
+    <style>
+      :root {
+        --bg: #f4f8ff;
+        --panel: #ffffff;
+        --panel2: #edf4ff;
+        --line: #c6d8f2;
+        --text: #203858;
+        --muted: #6b83a6;
+        --accent: #4a90e2;
+        --accent2: #3268b2;
+        --warn: #9dc5f4;
+        --bad: #416caa;
+        --good: #3d85d5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          14px/1.35 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          sans-serif;
+      }
+      body {
+        display: flex;
+      }
+      main {
+        width: 100%;
+        height: 100%;
+        padding: 12px;
+        display: grid;
+        grid-template-rows: auto auto auto 1fr auto;
+        gap: 8px;
+      }
+      .header,
+      .toolbar,
+      .stats,
+      .footer {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 9px 12px;
+        box-shadow: 0 8px 24px rgba(92, 89, 244, 0.06);
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand small,
+      .muted {
+        color: var(--muted);
+      }
+      h1 {
+        margin: 2px 0 4px;
+        font-size: 28px;
+        line-height: 1.1;
+        color: var(--accent2);
+      }
+      .dashboard {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1.12fr 0.76fr 1.12fr;
+        gap: 8px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 10px;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 8px 24px rgba(92, 89, 244, 0.06);
+      }
+      .center-col {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        gap: 8px;
+        min-height: 0;
+      }
+      .stack {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 10px;
+        min-height: 0;
+      }
+      button,
+      select {
+        font: inherit;
+      }
+      button,
+      select {
+        background: var(--panel2);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 8px 11px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--accent);
+        color: #ffffff;
+        border: none;
+        font-weight: 700;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .toolbar-left,
+      .toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #scenario {
+        min-width: 240px;
+        font-weight: 600;
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .stat {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px;
+        text-align: center;
+      }
+      .stat .label {
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .stat .value {
+        font-size: 22px;
+        font-weight: 800;
+        margin-top: 3px;
+      }
+      .core-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .core-title {
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .core0 .core-title {
+        color: var(--accent2);
+      }
+      .core1 .core-title {
+        color: var(--accent);
+      }
+      .badge {
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        background: var(--panel2);
+        color: var(--text);
+      }
+      .badge.halted {
+        background: var(--panel2);
+        color: var(--text);
+      }
+      .current {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 9px;
+        font:
+          700 16px/1.3 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        min-height: 58px;
+        display: flex;
+        align-items: center;
+      }
+      .subline {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 8px;
+      }
+      .regs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .reg {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 6px;
+        text-align: center;
+      }
+      .reg small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .reg strong {
+        display: block;
+        font:
+          700 20px ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+      }
+      .changed {
+        border-color: var(--good) !important;
+        background: var(--good) !important;
+      }
+      .prog-title,
+      .memory-title,
+      .mini-title {
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin: 0 0 6px;
+      }
+      .program {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 6px;
+        min-height: 0;
+        overflow: auto;
+        flex: 1;
+      }
+      .line {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 8px;
+        padding: 5px 6px;
+        border-radius: 8px;
+        font:
+          13px ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+      }
+      .line.executed {
+        background: var(--good);
+      }
+      .line.next {
+        outline: 1px solid var(--accent2);
+        outline-offset: -1px;
+        background: var(--panel2);
+      }
+      .line .addr {
+        color: var(--muted);
+      }
+      .event {
+        margin-top: 8px;
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 9px;
+        min-height: 52px;
+        font-size: 13px;
+      }
+      .event.bad {
+        border-color: var(--bad);
+        color: #9f284d;
+      }
+      .event.good {
+        border-color: var(--good);
+      }
+      .big-clock {
+        padding: 10px 12px;
+        text-align: center;
+        background: linear-gradient(180deg, var(--panel2), var(--panel));
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+      .big-clock .small {
+        color: var(--muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .big-clock .num {
+        font-size: 28px;
+        font-weight: 900;
+        margin: 2px 0;
+      }
+      .progress {
+        height: 5px;
+        background: var(--good);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 6px;
+      }
+      .progress i {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+      }
+      .explain {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 10px;
+      }
+      .explain h3 {
+        margin: 0 0 5px;
+        font-size: 15px;
+        color: var(--accent2);
+      }
+      .explain p {
+        margin: 0;
+        color: var(--text);
+        font-size: 13px;
+      }
+      .memory-panel {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        min-height: 0;
+      }
+      .memory-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        overflow: auto;
+        min-height: 0;
+      }
+      .cell {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 6px;
+        text-align: center;
+      }
+      .cell small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .cell strong {
+        display: block;
+        font:
+          800 18px ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+      }
+      .legend {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 6px;
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 5px;
+        vertical-align: middle;
+      }
+      .dot.change {
+        background: var(--good);
+      }
+      .dot.active {
+        background: var(--accent2);
+      }
+      .summary-box {
+        margin-top: 6px;
+        padding: 7px 9px;
+        border-radius: 10px;
+        background: var(--good);
+        border: 1px solid var(--accent);
+        color: var(--text);
+        font-size: 12px;
+      }
+      .footer {
+        font-size: 11px;
+        color: var(--muted);
+        padding: 7px 10px;
+      }
+      #history {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        white-space: pre-wrap;
+        overflow: auto;
+        max-height: 90px;
+        margin: 0;
+        color: var(--text);
+        font-size: 12px;
+      }
+      .hide {
+        display: none;
+      }
+      @media (max-width: 1200px) {
+        main {
+          grid-template-rows: auto auto auto 1fr auto;
+          overflow: auto;
+          height: auto;
+        }
+        html,
+        body {
+          overflow: auto;
+          height: auto;
+        }
+        .dashboard {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto auto auto;
+          height: auto;
+        }
+        .stack {
+          grid-template-rows: auto auto;
+        }
+      }
 
-/* Compact presentation layout: two explicit, non-overlapping center rows. */
-main{grid-template-rows:auto auto auto minmax(0,1fr) auto}
-.dashboard{grid-template-columns:minmax(0,1fr) minmax(265px,.8fr) minmax(0,1fr)}
-.center-col{grid-template-rows:max-content minmax(0,1fr);min-width:0;overflow:hidden}
-.stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px}.stat .value{margin:0;font-size:19px}
-.header h1{font-size:24px}.header .brand>div{display:none}.header,.toolbar,.stats{padding:7px 10px}
-.explain{padding:12px;min-height:0}.explain p{line-height:1.45;overflow-wrap:anywhere}.explain .mini-title{font-weight:700;color:#9b356c}
-.memory-panel{display:flex;flex-direction:column;overflow:auto;gap:8px;padding:12px}.memory-head{display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap}.memory-head h2{font-size:18px;margin:0;color:#9b356c}.memory-head span{font-size:11px}.mem-note{font-size:12px;color:#80546e;margin:0}.mem-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px;text-align:center}.mem-table th,.mem-table td{padding:7px 4px;border-bottom:1px solid var(--line)}.mem-table thead{background:#fce2ed;color:#87345e}.mem-table tbody th{font-weight:500;color:#80546e}.mem-table td{font:700 16px ui-monospace,monospace}.mem-table tr:last-child>*{border-bottom:0}.empty-memory{background:#fff5f9;border:1px solid var(--line);border-radius:10px;padding:12px}.empty-memory p{margin:5px 0 0;font-size:12px;color:#80546e}.memory-inspector{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.memory-inspector label{font-size:11px;color:#80546e}.inspect-row{display:flex;gap:8px;align-items:center;margin-top:4px}.inspect-row input{min-width:0;width:66px;padding:6px;border:1px solid var(--line);border-radius:7px;color:var(--text);font:inherit;background:white}.inspect-row #mem-value{font-size:13px;font-weight:700}.legend{margin-top:auto;padding-top:7px;border-top:1px solid var(--line);gap:10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}.legend-change{background:#ffd9e8;border:1px solid #d94c88}.legend-next{border:1px solid #c14f8f}.current{min-height:42px;padding:7px}.event{min-height:0;padding:7px}.core-head{margin-bottom:5px}.reg{padding:4px}.line{padding:4px 6px}.program{flex:0 1 auto;max-height:250px}.footer{padding:4px 10px}
-@media(min-width:1000px){html,body{height:100%;overflow:hidden}main{height:100%;overflow:hidden}.dashboard{grid-template-columns:minmax(0,1fr) minmax(265px,.8fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:auto}}
-@media(max-width:999px){.center-col{overflow:visible}.memory-panel{overflow:visible}.dashboard{grid-template-columns:1fr}.stat{flex-direction:column;gap:2px}}
-@media(min-width:1000px) and (max-height:800px){main{padding:7px;gap:6px}.header h1{font-size:20px}.header small{font-size:10px}.toolbar button,.toolbar select{padding:6px 8px}.core-title{font-size:19px}.reg strong{font-size:17px}.panel{padding:8px}.line{font-size:12px;padding:3px 5px}.explain p{font-size:12px}.footer{display:none}main{grid-template-rows:auto auto auto minmax(0,1fr)}}
-</style>
-</head>
-<body>
-<main>
-  <section class="header">
-    <div class="brand">
-      <small>CCEE 324 · COMPUTER ORGANIZATION</small>
-      <h1>DualCore Visual Dashboard</h1>
-      <div class="muted">Organized presentation view · white and pink theme</div>
-    </div>
-    <button id="fullscreen">Full screen</button>
-  </section>
+      /* Compact presentation layout: two explicit, non-overlapping center rows. */
+      main {
+        grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+      }
+      .dashboard {
+        grid-template-columns: minmax(0, 1fr) minmax(265px, 0.8fr) minmax(
+            0,
+            1fr
+          );
+      }
+      .center-col {
+        grid-template-rows: max-content minmax(0, 1fr);
+        min-width: 0;
+        overflow: hidden;
+      }
+      .stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .stat {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 6px;
+      }
+      .stat .value {
+        margin: 0;
+        font-size: 19px;
+      }
+      .header h1 {
+        font-size: 24px;
+      }
+      .header .brand > div {
+        display: none;
+      }
+      .header,
+      .toolbar,
+      .stats {
+        padding: 7px 10px;
+      }
+      .explain {
+        padding: 12px;
+        min-height: 0;
+      }
+      .explain p {
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+      .explain .mini-title {
+        font-weight: 700;
+        color: var(--accent2);
+      }
+      .memory-panel {
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+        gap: 8px;
+        padding: 12px;
+      }
+      .memory-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .memory-head h2 {
+        font-size: 18px;
+        margin: 0;
+        color: var(--accent2);
+      }
+      .memory-head span {
+        font-size: 11px;
+      }
+      .mem-note {
+        font-size: 12px;
+        color: var(--accent2);
+        margin: 0;
+      }
+      .mem-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        font-size: 13px;
+        text-align: center;
+      }
+      .mem-table th,
+      .mem-table td {
+        padding: 7px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      .mem-table thead {
+        background: var(--panel2);
+        color: var(--accent2);
+      }
+      .mem-table tbody th {
+        font-weight: 500;
+        color: var(--accent2);
+      }
+      .mem-table td {
+        font:
+          700 16px ui-monospace,
+          monospace;
+      }
+      .mem-table tr:last-child > * {
+        border-bottom: 0;
+      }
+      .empty-memory {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+      }
+      .empty-memory p {
+        margin: 5px 0 0;
+        font-size: 12px;
+        color: var(--accent2);
+      }
+      .memory-inspector {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+        margin-top: 2px;
+      }
+      .memory-inspector label {
+        font-size: 11px;
+        color: var(--accent2);
+      }
+      .inspect-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 4px;
+      }
+      .inspect-row input {
+        min-width: 0;
+        width: 66px;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        color: var(--text);
+        font: inherit;
+        background: white;
+      }
+      .inspect-row #mem-value {
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .legend {
+        margin-top: auto;
+        padding-top: 7px;
+        border-top: 1px solid var(--line);
+        gap: 10px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 4px;
+      }
+      .legend-change {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+      }
+      .legend-next {
+        border: 1px solid var(--line);
+      }
+      .current {
+        min-height: 42px;
+        padding: 7px;
+      }
+      .event {
+        min-height: 0;
+        padding: 7px;
+      }
+      .core-head {
+        margin-bottom: 5px;
+      }
+      .reg {
+        padding: 4px;
+      }
+      .line {
+        padding: 4px 6px;
+      }
+      .program {
+        flex: 0 1 auto;
+        max-height: 250px;
+      }
+      .footer {
+        padding: 4px 10px;
+      }
+      @media (min-width: 1000px) {
+        html,
+        body {
+          height: 100%;
+          overflow: hidden;
+        }
+        main {
+          height: 100%;
+          overflow: hidden;
+        }
+        .dashboard {
+          grid-template-columns: minmax(0, 1fr) minmax(265px, 0.8fr) minmax(
+              0,
+              1fr
+            );
+          grid-template-rows: minmax(0, 1fr);
+          height: auto;
+        }
+      }
+      @media (max-width: 999px) {
+        .center-col {
+          overflow: visible;
+        }
+        .memory-panel {
+          overflow: visible;
+        }
+        .dashboard {
+          grid-template-columns: 1fr;
+        }
+        .stat {
+          flex-direction: column;
+          gap: 2px;
+        }
+      }
+      @media (min-width: 1000px) and (max-height: 800px) {
+        main {
+          padding: 7px;
+          gap: 6px;
+        }
+        .header h1 {
+          font-size: 20px;
+        }
+        .header small {
+          font-size: 10px;
+        }
+        .toolbar button,
+        .toolbar select {
+          padding: 6px 8px;
+        }
+        .core-title {
+          font-size: 19px;
+        }
+        .reg strong {
+          font-size: 17px;
+        }
+        .panel {
+          padding: 8px;
+        }
+        .line {
+          font-size: 12px;
+          padding: 3px 5px;
+        }
+        .explain p {
+          font-size: 12px;
+        }
+        .footer {
+          display: none;
+        }
+        main {
+          grid-template-rows: auto auto auto minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="header">
+        <div class="brand">
+          <small>CCEE 324 · COMPUTER ORGANIZATION</small>
+          <h1>DualCore Visual Dashboard</h1>
+          <div class="muted">
+            Organized presentation view · white and pink theme
+          </div>
+        </div>
+        <button id="fullscreen">Full screen</button>
+      </section>
 
-  <section class="toolbar">
-    <div class="toolbar-left">
-      <label class="muted" for="scenario">Scenario</label>
-      <select id="scenario">
-        <optgroup label="Main Presentation">
-          <option value="single">Part 1 · Single Core</option>
-          <option value="independent">Part 2 · Independent Dual Core</option>
-          <option value="shared">Part 3 · Shared Memory</option>
-          <option value="bonus_sync">Part 3 Bonus · Ready Flag</option>
-          <option value="conflict">Part 3 Bonus · Write Conflict</option>
-        </optgroup>
-        <optgroup label="Extra Scenarios">
-          <option value="bonus_loop">Bonus · Branch Loop</option>
-          <option value="alu_add">ALU · ADD</option>
-          <option value="alu_sub">ALU · SUB</option>
-          <option value="alu_and">ALU · AND</option>
-          <option value="alu_or">ALU · OR</option>
-          <option value="alu_xor">ALU · XOR</option>
-          <option value="alu_nor">ALU · NOR</option>
-          <option value="alu_sll">ALU · SLL</option>
-          <option value="alu_srl">ALU · SRL</option>
-        </optgroup>
-      </select>
-    </div>
-    <div class="toolbar-right">
-      <button id="reset">Reset</button>
-      <button id="prev">◀ Prev</button>
-      <button id="step" class="primary">Next ▶</button>
-      <button id="play">Auto Play</button>
-      <button id="end">Final State</button>
-      <select id="speed" aria-label="Playback speed">
-        <option value="1800">Slow</option>
-        <option value="900" selected>Normal</option>
-        <option value="350">Fast</option>
-      </select>
-      <select id="base" aria-label="Number format">
-        <option value="10" selected>Decimal</option>
-        <option value="16">Hexadecimal</option>
-      </select>
-    </div>
-  </section>
+      <section class="toolbar">
+        <div class="toolbar-left">
+          <label class="muted" for="scenario">Scenario</label>
+          <select id="scenario">
+            <optgroup label="Main Presentation">
+              <option value="single">Part 1 · Single Core</option>
+              <option value="independent">
+                Part 2 · Independent Dual Core
+              </option>
+              <option value="shared">Part 3 · Shared Memory</option>
+              <option value="bonus_sync">Part 3 Bonus · Ready Flag</option>
+              <option value="conflict">Part 3 Bonus · Write Conflict</option>
+            </optgroup>
+            <optgroup label="Extra Scenarios">
+              <option value="bonus_loop">Bonus · Branch Loop</option>
+              <option value="alu_add">ALU · ADD</option>
+              <option value="alu_sub">ALU · SUB</option>
+              <option value="alu_and">ALU · AND</option>
+              <option value="alu_or">ALU · OR</option>
+              <option value="alu_xor">ALU · XOR</option>
+              <option value="alu_nor">ALU · NOR</option>
+              <option value="alu_sll">ALU · SLL</option>
+              <option value="alu_srl">ALU · SRL</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <button id="reset">Reset</button>
+          <button id="prev">◀ Prev</button>
+          <button id="step" class="primary">Next ▶</button>
+          <button id="play">Auto Play</button>
+          <button id="end">Final State</button>
+          <select id="speed" aria-label="Playback speed">
+            <option value="1800">Slow</option>
+            <option value="900" selected>Normal</option>
+            <option value="350">Fast</option>
+          </select>
+          <select id="base" aria-label="Number format">
+            <option value="10" selected>Decimal</option>
+            <option value="16">Hexadecimal</option>
+          </select>
+        </div>
+      </section>
 
-  <section class="stats">
-    <div class="stat-grid">
-      <div class="stat"><div class="label">Mode</div><div class="value" id="modeValue" style="font-size:18px">—</div></div>
-      <div class="stat"><div class="label">Global clock</div><div class="value"><span id="clockValue">0</span> / <span id="maxClockValue">0</span></div></div>
-      <div class="stat"><div class="label">Status</div><div class="value" id="statusValue" style="font-size:18px">Ready</div></div>
-    </div>
-  </section>
+      <section class="stats">
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="label">Mode</div>
+            <div class="value" id="modeValue" style="font-size: 18px">—</div>
+          </div>
+          <div class="stat">
+            <div class="label">Global clock</div>
+            <div class="value">
+              <span id="clockValue">0</span> / <span id="maxClockValue">0</span>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="label">Status</div>
+            <div class="value" id="statusValue" style="font-size: 18px">
+              Ready
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <section class="dashboard" id="view"></section>
+      <section class="dashboard" id="view"></section>
 
-  <section class="footer">Presentation dashboard based on your real simulator outputs.</section>
-</main>
+      <section class="footer">
+        Presentation dashboard based on your real simulator outputs.
+      </section>
+    </main>
 
-<script>
-let data=null, clock=0, timer=null, req=0;
-const $ = id => document.getElementById(id);
-const esc = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = x => $('base').value === '16' ? '0x' + x.toString(16).toUpperCase().padStart(2,'0') : String(x);
+    <script>
+      let data = null,
+        clock = 0,
+        timer = null,
+        req = 0;
+      const $ = (id) => document.getElementById(id);
+      const esc = (x) =>
+        String(x).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const fmt = (x) =>
+        $("base").value === "16"
+          ? "0x" + x.toString(16).toUpperCase().padStart(2, "0")
+          : String(x);
 
-const explanations = {
-  single:[
-    'Initial state: one core, private memory, ready to begin execution.',
-    'Clock 1: Core 0 loads the value 7 from memory address 0 into R1.',
-    'Clock 2: Core 0 loads the value 5 from memory address 1 into R2.',
-    'Clock 3: The ALU performs 7 + 5 and writes 12 into R3.',
-    'Clock 4: The result 12 is stored from R3 into memory address 32.',
-    'Clock 5: HALT stops the processor and preserves the final result.'
-  ],
-  independent:[
-    'Initial state: two independent cores with separate registers, separate PCs and private memories.',
-    'Clock 1: Both cores write different values into registers with the same name, proving register independence.',
-    'Clock 2: Core 0 advances normally, while Core 1 jumps to a different instruction address, proving PC independence.',
-    'Clock 3: Both cores execute different instructions during the same clock cycle, proving concurrent execution.',
-    'Clock 4: Core 0 halts, but Core 1 continues running and performs subtraction, proving independent HALT.',
-    'Clock 5: Core 1 halts; both cores are now finished and the whole system stops.'
-  ],
-  shared:[
-    'Initial state: both cores share the same data memory but still keep independent registers and PCs.',
-    'Clock 1: Both cores begin by loading data from the common memory.',
-    'Clock 2: Core 1 delays while Core 0 continues preparing its computation.',
-    'Clock 3: Core 0 computes 12, but the result is still only in its register.',
-    'Clock 4: Core 0 stores 12 into shared memory address 32 so the other core can access it.',
-    'Clock 5: Core 1 loads 12 from shared memory while Core 0 halts.',
-    'Clock 6: Core 1 adds 12 and 5 to compute 17.',
-    'Clock 7: Core 1 stores 17 into shared memory address 33.',
-    'Clock 8: Core 1 halts; communication through shared memory is complete.'
-  ],
-  bonus_sync:[
-    'Initial state: Core 1 will wait for a ready flag in shared memory address 240.',
-    'Clock 1: Core 1 checks the ready flag and finds 0, meaning the result is not ready yet.',
-    'Clock 2: BEQZ sends Core 1 back to continue waiting because the flag is still zero.',
-    'Clock 3: Core 0 computes 12 while Core 1 keeps polling the flag.',
-    'Clock 4: Core 0 stores 12 at address 32; Core 1 still sees the flag as zero.',
-    'Clock 5: Core 0 prepares to set the ready flag; Core 1 checks again.',
-    'Clock 6: Core 0 stores 1 in memory address 240, signaling that the result is ready.',
-    'Clock 7: Core 1 finally reads the ready flag as 1.',
-    'Clock 8: BEQZ is no longer taken, so Core 1 leaves the waiting loop.',
-    'Clock 9: Core 1 loads the produced result 12 from address 32.',
-    'Clock 10: Core 1 increments the value to 13.',
-    'Clock 11: Core 1 stores 13 into address 33.',
-    'Clock 12: Core 1 halts; synchronization succeeded.'
-  ],
-  conflict:[
-    'Initial state: both cores will attempt to write to the same memory address.',
-    'Clock 1: Core 0 loads 11 and Core 1 loads 22 into their own R1 registers.',
-    'Clock 2: Both cores try to store to memory address 42 in the same clock cycle.',
-    'Clock 3: The system halts; Core 0 wins because this project uses fixed-priority arbitration.'
-  ]
-};
+      const explanations = {
+        single: [
+          "Initial state: one core, private memory, ready to begin execution.",
+          "Clock 1: Core 0 loads the value 7 from memory address 0 into R1.",
+          "Clock 2: Core 0 loads the value 5 from memory address 1 into R2.",
+          "Clock 3: The ALU performs 7 + 5 and writes 12 into R3.",
+          "Clock 4: The result 12 is stored from R3 into memory address 32.",
+          "Clock 5: HALT stops the processor and preserves the final result.",
+        ],
+        independent: [
+          "Initial state: two independent cores with separate registers, separate PCs and private memories.",
+          "Clock 1: Both cores write different values into registers with the same name, proving register independence.",
+          "Clock 2: Core 0 advances normally, while Core 1 jumps to a different instruction address, proving PC independence.",
+          "Clock 3: Both cores execute different instructions during the same clock cycle, proving concurrent execution.",
+          "Clock 4: Core 0 halts, but Core 1 continues running and performs subtraction, proving independent HALT.",
+          "Clock 5: Core 1 halts; both cores are now finished and the whole system stops.",
+        ],
+        shared: [
+          "Initial state: both cores share the same data memory but still keep independent registers and PCs.",
+          "Clock 1: Both cores begin by loading data from the common memory.",
+          "Clock 2: Core 1 delays while Core 0 continues preparing its computation.",
+          "Clock 3: Core 0 computes 12, but the result is still only in its register.",
+          "Clock 4: Core 0 stores 12 into shared memory address 32 so the other core can access it.",
+          "Clock 5: Core 1 loads 12 from shared memory while Core 0 halts.",
+          "Clock 6: Core 1 adds 12 and 5 to compute 17.",
+          "Clock 7: Core 1 stores 17 into shared memory address 33.",
+          "Clock 8: Core 1 halts; communication through shared memory is complete.",
+        ],
+        bonus_sync: [
+          "Initial state: Core 1 will wait for a ready flag in shared memory address 240.",
+          "Clock 1: Core 1 checks the ready flag and finds 0, meaning the result is not ready yet.",
+          "Clock 2: BEQZ sends Core 1 back to continue waiting because the flag is still zero.",
+          "Clock 3: Core 0 computes 12 while Core 1 keeps polling the flag.",
+          "Clock 4: Core 0 stores 12 at address 32; Core 1 still sees the flag as zero.",
+          "Clock 5: Core 0 prepares to set the ready flag; Core 1 checks again.",
+          "Clock 6: Core 0 stores 1 in memory address 240, signaling that the result is ready.",
+          "Clock 7: Core 1 finally reads the ready flag as 1.",
+          "Clock 8: BEQZ is no longer taken, so Core 1 leaves the waiting loop.",
+          "Clock 9: Core 1 loads the produced result 12 from address 32.",
+          "Clock 10: Core 1 increments the value to 13.",
+          "Clock 11: Core 1 stores 13 into address 33.",
+          "Clock 12: Core 1 halts; synchronization succeeded.",
+        ],
+        conflict: [
+          "Initial state: both cores will attempt to write to the same memory address.",
+          "Clock 1: Core 0 loads 11 and Core 1 loads 22 into their own R1 registers.",
+          "Clock 2: Both cores try to store to memory address 42 in the same clock cycle.",
+          "Clock 3: The system halts; Core 0 wins because this project uses fixed-priority arbitration.",
+        ],
+      };
 
-function pause(){ clearInterval(timer); timer=null; $('play').textContent='Auto Play'; }
+      function pause() {
+        clearInterval(timer);
+        timer = null;
+        $("play").textContent = "Auto Play";
+      }
 
-async function loadScenario(name){
-  pause(); data=null; clock=0; inspectAddress=0; const mine=++req; $('view').innerHTML='<section class="panel"><h3>Loading scenario...</h3></section>';
-  try{
-    const res = await fetch('/api/' + encodeURIComponent(name));
-    const payload = await res.json();
-    if(mine !== req) return;
-    if(!res.ok) throw new Error(payload.error || 'Failed to load scenario');
-    data = payload;
-    render();
-  }catch(err){
-    if(mine === req){ $('view').innerHTML = '<section class="panel"><h3>Unable to load scenario</h3><p>' + esc(err.message) + '</p></section>'; updateStats(); }
-  }
-}
+      async function loadScenario(name) {
+        pause();
+        data = null;
+        clock = 0;
+        inspectAddress = 0;
+        const mine = ++req;
+        $("view").innerHTML =
+          '<section class="panel"><h3>Loading scenario...</h3></section>';
+        try {
+          const res = await fetch("/api/" + encodeURIComponent(name));
+          const payload = await res.json();
+          if (mine !== req) return;
+          if (!res.ok)
+            throw new Error(payload.error || "Failed to load scenario");
+          data = payload;
+          render();
+        } catch (err) {
+          if (mine === req) {
+            $("view").innerHTML =
+              '<section class="panel"><h3>Unable to load scenario</h3><p>' +
+              esc(err.message) +
+              "</p></section>";
+            updateStats();
+          }
+        }
+      }
 
-function controls(){
-  const disabled = !data;
-  ['reset','prev','step','play','end','base','speed','scenario'].forEach(id => $(id).disabled = false);
-  $('reset').disabled = disabled;
-  $('prev').disabled = disabled || clock === 0;
-  $('step').disabled = disabled || clock === data.frames.length - 1;
-  $('play').disabled = disabled;
-  $('end').disabled = disabled || clock === data.frames.length - 1;
-}
+      function controls() {
+        const disabled = !data;
+        [
+          "reset",
+          "prev",
+          "step",
+          "play",
+          "end",
+          "base",
+          "speed",
+          "scenario",
+        ].forEach((id) => ($(id).disabled = false));
+        $("reset").disabled = disabled;
+        $("prev").disabled = disabled || clock === 0;
+        $("step").disabled = disabled || clock === data.frames.length - 1;
+        $("play").disabled = disabled;
+        $("end").disabled = disabled || clock === data.frames.length - 1;
+      }
 
-function move(delta){
-  if(!data) return;
-  clock = Math.max(0, Math.min(data.frames.length - 1, clock + delta));
-  if(clock === data.frames.length - 1) pause();
-  render();
-}
+      function move(delta) {
+        if (!data) return;
+        clock = Math.max(0, Math.min(data.frames.length - 1, clock + delta));
+        if (clock === data.frames.length - 1) pause();
+        render();
+      }
 
-function detail(r){
-  if(!r) return 'Waiting for the first clock.';
-  const bits=[];
-  if(r.alu) bits.push(`${r.alu.control}: ${fmt(r.alu.a)}, ${fmt(r.alu.b)} → ${fmt(r.alu.result)}`);
-  if(r.memory_read) bits.push(`LOAD M[${r.memory_read[0]}] → ${fmt(r.memory_read[1])}`);
-  if(r.memory_write){ const w=r.memory_write; bits.push(`STORE M[${w.address}] = ${fmt(w.value)} · ${w.committed ? 'ACCEPTED' : 'DROPPED'}`); }
-  if(r.register_write) bits.push(`R${r.register_write[0]} ← ${fmt(r.register_write[1])}`);
-  if(r.branch_taken) bits.push('Branch taken');
-  if(r.halted) bits.push('Halted');
-  return bits.join(' • ') || 'No register or memory write.';
-}
+      function detail(r) {
+        if (!r) return "Waiting for the first clock.";
+        const bits = [];
+        if (r.alu)
+          bits.push(
+            `${r.alu.control}: ${fmt(r.alu.a)}, ${fmt(r.alu.b)} → ${fmt(r.alu.result)}`,
+          );
+        if (r.memory_read)
+          bits.push(`LOAD M[${r.memory_read[0]}] → ${fmt(r.memory_read[1])}`);
+        if (r.memory_write) {
+          const w = r.memory_write;
+          bits.push(
+            `STORE M[${w.address}] = ${fmt(w.value)} · ${w.committed ? "ACCEPTED" : "DROPPED"}`,
+          );
+        }
+        if (r.register_write)
+          bits.push(`R${r.register_write[0]} ← ${fmt(r.register_write[1])}`);
+        if (r.branch_taken) bits.push("Branch taken");
+        if (r.halted) bits.push("Halted");
+        return bits.join(" • ") || "No register or memory write.";
+      }
 
-function updateStats(){
-  $('modeValue').textContent = data ? (data.shared ? 'Shared Memory' : 'Private Memory') : '—';
-  $('clockValue').textContent = String(clock);
-  $('maxClockValue').textContent = data ? String(data.frames.length - 1) : '0';
-  $('statusValue').textContent = !data ? 'Ready' : (clock === 0 ? 'Initial' : clock === data.frames.length - 1 ? 'Completed' : 'Running');
-  controls();
-}
+      function updateStats() {
+        $("modeValue").textContent = data
+          ? data.shared
+            ? "Shared Memory"
+            : "Private Memory"
+          : "—";
+        $("clockValue").textContent = String(clock);
+        $("maxClockValue").textContent = data
+          ? String(data.frames.length - 1)
+          : "0";
+        $("statusValue").textContent = !data
+          ? "Ready"
+          : clock === 0
+            ? "Initial"
+            : clock === data.frames.length - 1
+              ? "Completed"
+              : "Running";
+        controls();
+      }
 
-function corePanel(c, i, oldCore, row, programs){
-  const cls = i === 0 ? 'core0' : 'core1';
-  return `
+      function corePanel(c, i, oldCore, row, programs) {
+        const cls = i === 0 ? "core0" : "core1";
+        return `
   <section class="panel ${cls}">
     <div class="core-head">
       <div class="core-title">Core ${i}</div>
-      <div class="badge ${c.halted ? 'halted' : ''}">${c.halted ? 'HALTED' : 'ACTIVE'}</div>
+      <div class="badge ${c.halted ? "halted" : ""}">${c.halted ? "HALTED" : "ACTIVE"}</div>
     </div>
-    <div class="subline">PC ${row ? row.pc_before + ' → ' + row.pc_after : c.pc} ${row && row.word ? '· Machine Word ' + esc(row.word) : ''}</div>
-    <div class="current">${esc(row ? row.instruction : 'Ready')}</div>
+    <div class="subline">PC ${row ? row.pc_before + " → " + row.pc_after : c.pc} ${row && row.word ? "· Machine Word " + esc(row.word) : ""}</div>
+    <div class="current">${esc(row ? row.instruction : "Ready")}</div>
     <div class="mini-title" style="margin-top:10px">Register File</div>
-    <div class="regs">${c.registers.map((v,idx)=>`<div class="reg ${oldCore && oldCore.registers[idx] !== v ? 'changed':''}"><small>R${idx}</small><strong>${fmt(v)}</strong></div>`).join('')}</div>
+    <div class="regs">${c.registers.map((v, idx) => `<div class="reg ${oldCore && oldCore.registers[idx] !== v ? "changed" : ""}"><small>R${idx}</small><strong>${fmt(v)}</strong></div>`).join("")}</div>
     <div class="prog-title">Instruction List</div>
-    <div class="program">${programs.map((ins,idx)=>`<div class="line ${row && row.word && row.pc_before === idx ? 'executed':''} ${!c.halted && c.pc === idx ? 'next':''}"><span class="addr">${String(idx).padStart(2,'0')}</span><span>${esc(ins)}</span></div>`).join('')}</div>
-    <div class="event ${row && row.memory_write && !row.memory_write.committed ? 'bad' : 'good'}">${esc(detail(row))}</div>
+    <div class="program">${programs.map((ins, idx) => `<div class="line ${row && row.word && row.pc_before === idx ? "executed" : ""} ${!c.halted && c.pc === idx ? "next" : ""}"><span class="addr">${String(idx).padStart(2, "0")}</span><span>${esc(ins)}</span></div>`).join("")}</div>
+    <div class="event ${row && row.memory_write && !row.memory_write.committed ? "bad" : "good"}">${esc(detail(row))}</div>
   </section>`;
-}
+      }
 
-function memoryPanel(frame, oldFrame){
-  const memories=frame.memories, oldMems=oldFrame.memories;
-  const focus=new Set();
-  data.frames.forEach(f=>{f.rows.forEach(r=>{if(r.memory_read)focus.add(r.memory_read[0]);if(r.memory_write)focus.add(r.memory_write.address)});f.memories.forEach(m=>m.forEach((v,j)=>{if(v)focus.add(j)}))});
-  const addresses=[...focus].sort((a,b)=>a-b);
-  const expl=(explanations[data.name]||[])[clock] || (clock===0?'Ready to execute.':frame.rows.map(r=>`Core ${r.core}: ${detail(r)}`).join(' · '));
-  const privateDual=memories.length===2;
-  const table=addresses.length?`<table class="mem-table"><thead><tr><th>Address</th>${memories.map((m,i)=>`<th>${privateDual?'Core '+i:'Value'}</th>`).join('')}</tr></thead><tbody>${addresses.map(a=>`<tr><th>M[${a}]</th>${memories.map((m,i)=>`<td class="${m[a]!==oldMems[i][a]?'changed':''}">${fmt(m[a])}</td>`).join('')}</tr>`).join('')}</tbody></table>`:`<div class="empty-memory"><strong>No memory access</strong><p>This program operates on private registers only. Both private memories remain unchanged.</p></div>`;
-  return `<div class="center-col">
-    <section class="panel explain"><div class="mini-title">Clock ${clock} · explanation</div><p>${esc(expl)}</p>${clock===data.frames.length-1?`<div class="summary-box">PASS · ${esc(data.summary)}</div>`:''}</section>
-    <section class="panel memory-panel"><div class="memory-head"><h2>${data.shared?'Shared memory':privateDual?'Private memories':'Data memory'}</h2><span class="muted">${privateDual?'256 bytes each':'256 bytes'}</span></div>
-      ${privateDual?'<p class="mem-note">Separate storage · no data exchange</p>':'<p class="mem-note">'+(data.shared?'Both cores access the same addresses.':'Storage for Core 0.')+'</p>'}
+      function memoryPanel(frame, oldFrame) {
+        const memories = frame.memories,
+          oldMems = oldFrame.memories;
+        const focus = new Set();
+        data.frames.forEach((f) => {
+          f.rows.forEach((r) => {
+            if (r.memory_read) focus.add(r.memory_read[0]);
+            if (r.memory_write) focus.add(r.memory_write.address);
+          });
+          f.memories.forEach((m) =>
+            m.forEach((v, j) => {
+              if (v) focus.add(j);
+            }),
+          );
+        });
+        const addresses = [...focus].sort((a, b) => a - b);
+        const expl =
+          (explanations[data.name] || [])[clock] ||
+          (clock === 0
+            ? "Ready to execute."
+            : frame.rows
+                .map((r) => `Core ${r.core}: ${detail(r)}`)
+                .join(" · "));
+        const privateDual = memories.length === 2;
+        const table = addresses.length
+          ? `<table class="mem-table"><thead><tr><th>Address</th>${memories.map((m, i) => `<th>${privateDual ? "Core " + i : "Value"}</th>`).join("")}</tr></thead><tbody>${addresses.map((a) => `<tr><th>M[${a}]</th>${memories.map((m, i) => `<td class="${m[a] !== oldMems[i][a] ? "changed" : ""}">${fmt(m[a])}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+          : `<div class="empty-memory"><strong>No memory access</strong><p>This program operates on private registers only. Both private memories remain unchanged.</p></div>`;
+        return `<div class="center-col">
+    <section class="panel explain"><div class="mini-title">Clock ${clock} · explanation</div><p>${esc(expl)}</p>${clock === data.frames.length - 1 ? `<div class="summary-box">PASS · ${esc(data.summary)}</div>` : ""}</section>
+    <section class="panel memory-panel"><div class="memory-head"><h2>${data.shared ? "Shared memory" : privateDual ? "Private memories" : "Data memory"}</h2><span class="muted">${privateDual ? "256 bytes each" : "256 bytes"}</span></div>
+      ${privateDual ? '<p class="mem-note">Separate storage · no data exchange</p>' : '<p class="mem-note">' + (data.shared ? "Both cores access the same addresses." : "Storage for Core 0.") + "</p>"}
       ${table}
       <div class="memory-inspector"><label for="mem-address">Inspect any address (0–255)</label><div class="inspect-row"><input id="mem-address" type="number" min="0" max="255" step="1" value="${inspectAddress}"><div id="mem-value"></div></div></div>
       <div class="legend"><span><i class="legend-change"></i>Changed value</span><span><i class="legend-next"></i>Next instruction</span></div>
     </section></div>`;
-}
-let inspectAddress=0;
-function updateInspector(){
-  const input=$('mem-address'); if(!input||!data)return;
-  const n=input.valueAsNumber;
-  if(!Number.isInteger(n)||n<0||n>255){$('mem-value').textContent='Enter 0–255';return}
-  inspectAddress=n;
-  const m=data.frames[clock].memories;
-  $('mem-value').textContent=m.map((v,i)=>(m.length===2?'C'+i+': ':'')+fmt(v[n])).join('  ·  ');
-}
+      }
+      let inspectAddress = 0;
+      function updateInspector() {
+        const input = $("mem-address");
+        if (!input || !data) return;
+        const n = input.valueAsNumber;
+        if (!Number.isInteger(n) || n < 0 || n > 255) {
+          $("mem-value").textContent = "Enter 0–255";
+          return;
+        }
+        inspectAddress = n;
+        const m = data.frames[clock].memories;
+        $("mem-value").textContent = m
+          .map((v, i) => (m.length === 2 ? "C" + i + ": " : "") + fmt(v[n]))
+          .join("  ·  ");
+      }
 
-function render(){
-  if(!data){ updateStats(); return; }
-  const frame = data.frames[clock];
-  const oldFrame = data.frames[Math.max(0, clock - 1)];
-  const cores = frame.cores;
-  const rows = frame.rows;
-  let html = '';
-  if(cores.length === 1){
-    html = `
+      function render() {
+        if (!data) {
+          updateStats();
+          return;
+        }
+        const frame = data.frames[clock];
+        const oldFrame = data.frames[Math.max(0, clock - 1)];
+        const cores = frame.cores;
+        const rows = frame.rows;
+        let html = "";
+        if (cores.length === 1) {
+          html = `
       ${corePanel(cores[0], 0, oldFrame.cores[0], rows[0], data.programs[0])}
       ${memoryPanel(frame, oldFrame)}
       <section class="panel"><div class="core-title" style="color:var(--warn)">Instruction Cycle</div><div class="subline">This single-core scenario demonstrates the full fetch → decode → execute → commit flow inside one core.</div><div class="event good">Use this slide to explain how one processor reads instructions, updates registers and stores the final result in memory.</div></section>`;
-  } else {
-    html = `
+        } else {
+          html = `
       ${corePanel(cores[0], 0, oldFrame.cores[0], rows[0], data.programs[0])}
       ${memoryPanel(frame, oldFrame)}
       ${corePanel(cores[1], 1, oldFrame.cores[1], rows[1], data.programs[1])}`;
-  }
-  $('view').innerHTML = html;
-  $('mem-address')?.addEventListener('input',updateInspector);
-  updateInspector();
-  updateStats();
-}
+        }
+        $("view").innerHTML = html;
+        $("mem-address")?.addEventListener("input", updateInspector);
+        updateInspector();
+        updateStats();
+      }
 
-$('scenario').addEventListener('change', e => loadScenario(e.target.value));
-$('reset').addEventListener('click', ()=>{ pause(); clock=0; render(); });
-$('prev').addEventListener('click', ()=>{ pause(); move(-1); });
-$('step').addEventListener('click', ()=>{ pause(); move(1); });
-$('end').addEventListener('click', ()=>{ pause(); if(data){ clock = data.frames.length - 1; render(); } });
-$('play').addEventListener('click', ()=>{
-  if(!data) return;
-  if(timer){ pause(); return; }
-  if(clock === data.frames.length - 1) clock = 0;
-  $('play').textContent = 'Pause';
-  render();
-  timer = setInterval(()=>move(1), Number($('speed').value));
-});
-$('speed').addEventListener('change', ()=>{ if(timer){ pause(); $('play').click(); } });
-$('base').addEventListener('change', ()=>{ if(data) render(); });
-$('fullscreen').addEventListener('click', ()=>{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(()=>{}); });
-document.addEventListener('keydown', e => {
-  if(e.target.tagName === 'SELECT' || e.target.tagName === 'BUTTON') return;
-  if(e.key === 'ArrowRight'){ e.preventDefault(); pause(); move(1); }
-  if(e.key === 'ArrowLeft'){ e.preventDefault(); pause(); move(-1); }
-  if(e.key.toLowerCase() === 'f') $('fullscreen').click();
-});
-loadScenario($('scenario').value);
-</script>
-</body>
+      $("scenario").addEventListener("change", (e) =>
+        loadScenario(e.target.value),
+      );
+      $("reset").addEventListener("click", () => {
+        pause();
+        clock = 0;
+        render();
+      });
+      $("prev").addEventListener("click", () => {
+        pause();
+        move(-1);
+      });
+      $("step").addEventListener("click", () => {
+        pause();
+        move(1);
+      });
+      $("end").addEventListener("click", () => {
+        pause();
+        if (data) {
+          clock = data.frames.length - 1;
+          render();
+        }
+      });
+      $("play").addEventListener("click", () => {
+        if (!data) return;
+        if (timer) {
+          pause();
+          return;
+        }
+        if (clock === data.frames.length - 1) clock = 0;
+        $("play").textContent = "Pause";
+        render();
+        timer = setInterval(() => move(1), Number($("speed").value));
+      });
+      $("speed").addEventListener("change", () => {
+        if (timer) {
+          pause();
+          $("play").click();
+        }
+      });
+      $("base").addEventListener("change", () => {
+        if (data) render();
+      });
+      $("fullscreen").addEventListener("click", () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen().catch(() => {});
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "SELECT" || e.target.tagName === "BUTTON")
+          return;
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          pause();
+          move(1);
+        }
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          pause();
+          move(-1);
+        }
+        if (e.key.toLowerCase() === "f") $("fullscreen").click();
+      });
+      loadScenario($("scenario").value);
+    </script>
+  </body>
 </html>
